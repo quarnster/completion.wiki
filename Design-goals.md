@@ -5,6 +5,7 @@ This project aims to be a backend supporting common source code operations as re
 * Support going to definitions/implementations
 * Support going to the documentation
 * Support linting
+* Support executing a build
 * Support other operations that we didn't think of at first
 
 # Editor agnostic
