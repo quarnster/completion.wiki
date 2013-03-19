@@ -23,3 +23,14 @@ A complete operation is a complete operation, a goto documentation operation is 
 In practice a complete operation inside of a java file as compared to a C++ file need different information to be able to successfully complete. This information should be provided by executing a "create session" operation providing all settings needed, which creates a session token that can be used in future operation requests.
 
 Operations should be able to override the session settings should that be needed for specific files.
+
+# OpenSource
+
+# Everything unit tested
+While not 100% possible, it's a good target to aim for. Bug fixes should include a new test to prevent future regressions.
+
+# No unintentional side-effects
+There should be no files written, overwritten, deleted or otherwise modified unless the client specifically asked for it.
+
+# Replaceable communication layer
+While the initial implementation will likely be json encoded data sent via tcp sockets on a local machine, it should be possible to replace this with standard io pipes or to even run the backend "in the cloud". (The idea of a javascript frontend being just as capable as vim, emacs or any other editor certainly excites me.)
