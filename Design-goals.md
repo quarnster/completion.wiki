@@ -26,6 +26,7 @@ In practice a complete operation inside of a java file as compared to a C++ file
 Operations should be able to override the session settings should that be needed for specific files.
 
 # OpenSource
+This is not a commercially backed project, but developed and discussed fully in the open with a [2-clause BSD license](http://opensource.org/licenses/BSD-2-Clause).
 
 # Everything unit tested
 While not 100% possible, it's a good target to aim for. Bug fixes should include a new test to prevent future regressions.
