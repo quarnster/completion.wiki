@@ -1,0 +1,1 @@
+The [travis script](https://github.com/quarnster/completion/blob/master/.travis.yml) will outline the gist of it.
