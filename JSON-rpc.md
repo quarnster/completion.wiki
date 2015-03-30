@@ -22,19 +22,19 @@ Each Driver implement different Operations, methods, interfaces or whatever you 
 Open up a second shell and try to complete something
 
 ```
-echo '{"method":"Net.Complete","params":[{"Location":{"Absolute":"net://type/System.Int32"}}]}' | nc localhost 12345
-echo '{"method":"Java.Complete","params":[{"Location":{"Absolute":"java://type/java.lang.String"}}]}' | nc localhost 12345
+echo '{"method":"Net.Complete","params":[{"Location":{"Absolute":"net://type/System.Int32"}}]}' | nc -U /tmp/completion.rpc
+echo '{"method":"Java.Complete","params":[{"Location":{"Absolute":"java://type/java.lang.String"}}]}' | nc -U /tmp/completion.rpc
 ```
 This would be the Complete operation where the params are derived from the [CompleteArgs](http://godoc.org/github.com/quarnster/completion/content#CompleteArgs) structure.
 
 There's also a CompleteAt operation where the parameter is the [CompleteAtArgs](http://godoc.org/github.com/quarnster/completion/content#CompleteAtArgs) structure.
 ```
 echo "class Hello { void hello() {System.Console." > /tmp/Hello.cs
-echo '{"method":"Net.CompleteAt","params":[{"Location":{"File":{"Name":"/tmp/Hello.cs"},"Line":1,"Column":44}}]}' | nc localhost 12345
+echo '{"method":"Net.CompleteAt","params":[{"Location":{"File":{"Name":"/tmp/Hello.cs"},"Line":1,"Column":44}}]}' | nc -U /tmp/completion.rpc
 ```
 The contents of the file can also be provided:
 ```
-echo '{"method":"Net.CompleteAt","params":[{"Location":{"File":{"Name":"does_not_exist.cs","Contents":"class Goodbye { void goodbye() {System.Console.\n"},"Line":1,"Column":48}}]}' | nc localhost 12345
+echo '{"method":"Net.CompleteAt","params":[{"Location":{"File":{"Name":"does_not_exist.cs","Contents":"class Goodbye { void goodbye() {System.Console.\n"},"Line":1,"Column":48}}]}' | nc -U /tmp/completion.rpc
 ```
 
 # Settings
@@ -44,7 +44,7 @@ Each Driver can be configured with settings such as compiler flags, class paths,
 ```
 echo "class Hello { void hello() {}}" > /tmp/Hello.java
 javac /tmp/Hello.java
-echo '{"method":"Java.Complete","params":[{"Location":{"Absolute":"java://type/Hello"},"SessionOverrides": {"java_classpath":["/tmp"]}}]}' | nc localhost 12345
+echo '{"method":"Java.Complete","params":[{"Location":{"Absolute":"java://type/Hello"},"SessionOverrides": {"java_classpath":["/tmp"]}}]}' | nc -U /tmp/completion.rpc
 ```
 
 In the future there should be a json rpc call to query the settings each driver has (Pull request please), in the mean time please [refer](https://github.com/quarnster/completion/blob/master/java/java.go) to [each](https://github.com/quarnster/completion/blob/master/net/net.go) driver's [source](https://github.com/quarnster/completion/blob/master/clang/clang.go) code 
@@ -57,10 +57,10 @@ To register a session, the [Session](http://godoc.org/github.com/quarnster/compl
 
 ```
 echo '{"method":"Session.Register","params":[{"SessionId":"mysession","Settings":{"java_classpath":["/tmp"]}}]}' | nc localhost 12345
-echo '{"method":"Java.Complete","params":[{"Location":{"Absolute":"java://type/Hello"}, "SessionId":"mysession"}]}' | nc localhost 12345
+echo '{"method":"Java.Complete","params":[{"Location":{"Absolute":"java://type/Hello"}, "SessionId":"mysession"}]}' | nc -U /tmp/completion.rpc
 ```
 
 When the session is no longer needed, it can be unregistered:
 ```
-echo '{"method":"Session.Unregister","params":["mysession"]}' | nc localhost 12345
+echo '{"method":"Session.Unregister","params":["mysession"]}' | nc -U /tmp/completion.rpc
 ```
